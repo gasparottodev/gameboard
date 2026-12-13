@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zás!</title>
+<meta name="claude:search" content="Zás! é um jogo de cortar frutas controlado pelas mãos na webcam, feito para jogar na TV. Frutas desenhadas em código voam de baixo da tela e o jogador corta com movimentos rápidos, evitando bombas, em partidas de 60 segundos com pontos e combos. Sem câmera, dá para jogar com o mouse. Lembra jogos de fatiar frutas e jogos de movimento para a família.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+<style>
+  html, body { margin: 0; height: 100%; background: #120b26; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; touch-action: none; cursor: crosshair; }
+  #inicio {
+    position: fixed; inset: 0; display: grid; place-content: center; gap: 2.5vh; text-align: center;
+    background: radial-gradient(circle at 50% 120%, #ff7a59 0, #7a2b7a 45%, #2a1260 80%);
+    color: #fff; font-family: "Lilita One", "Arial Black", sans-serif; padding: 4vh;
+  }
+  #inicio[hidden] { display: none; }
+  #inicio h1 { margin: 0; font-size: clamp(80px, 22vh, 260px); font-weight: 400; color: #ffc93c; line-height: 1; text-shadow: 0 .06em 0 #1b0a33; }
+  #inicio p { margin: 0; font-size: clamp(18px, 3.6vh, 40px); }
+  #inicio button {
+    justify-self: center; font: inherit; font-size: clamp(24px, 5vh, 56px); color: #1b0a33; background: #ffc93c;
+    border: 0; border-radius: 999px; padding: .4em 1.4em; cursor: pointer; box-shadow: 0 .15em 0 #1b0a33;
+  }
+  #inicio button:focus-visible { outline: 6px solid #fff; outline-offset: 6px; }
+  #inicio button:disabled { opacity: .6; }
+  #inicio small { font-family: system-ui, sans-serif; font-size: clamp(14px, 2vh, 22px); opacity: .85; max-width: 60ch; justify-self: center; }
+  #status { position: fixed; left: 0; right: 0; bottom: 6vh; text-align: center; color: #fff; font: clamp(18px, 3vh, 34px) system-ui, sans-serif; text-shadow: 0 2px 6px #000; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="tela"></canvas>
+<div id="inicio">
+  <h1>Zás!</h1>
+  <p>Corte as frutas com as mãos. Fuja das bombas!</p>
+  <button type="button" autofocus>Começar</button>
+  <small>Fique de 1,5 a 2,5 m da câmera, com o corpo todo iluminado. Teclas: F tela cheia, P pausa. Sem câmera, dá para jogar com o mouse.</small>
+</div>
+<div id="status" aria-live="polite"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"type":"module","name":"zas","private":true,"scripts":{"test":"node --test tests/core.test.mjs","start":"npx serve -l 8080 ."}}
